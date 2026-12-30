@@ -71,7 +71,7 @@ Helper tidak menginstal apa pun secara otomatis. Bila prasyarat belum terpenuhi,
 
 Dari folder berisi `verify-phase1-windows.ps1`, mode paket resmi (disarankan, karena hash paket ikut diverifikasi):
 
-```
+```powershell
 powershell -ExecutionPolicy Bypass -File .\verify-phase1-windows.ps1 `
   -PackagePath `
     C:\verify\shinzaerium-app-phase1-external-verification-2026-12-30.tar.gz `
@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File .\verify-phase1-windows.ps1 `
 
 Mode project yang sudah diekstrak (langkah hash dan ekstraksi paket tercatat NOT_RUN):
 
-```
+```powershell
 powershell -ExecutionPolicy Bypass -File .\verify-phase1-windows.ps1 `
   -ProjectDir C:\verify\extracted\shinzaerium-app `
   -OutputDir C:\verify\evidence
@@ -91,7 +91,7 @@ Tambahkan `-InstallDevice` untuk instalasi + peluncuran perangkat setelah build 
 
 ## 6. Menjalankan helper Linux
 
-```
+```bash
 chmod +x verify-phase1-linux.sh
 ./verify-phase1-linux.sh \
   --package /path/to/shinzaerium-app-phase1-external-verification-2026-12-30.tar.gz \
@@ -99,7 +99,7 @@ chmod +x verify-phase1-linux.sh
   --output-dir /path/to/evidence
 ```
 
-```
+```bash
 ./verify-phase1-linux.sh \
   --project-dir /path/to/extracted/shinzaerium-app \
   --output-dir /path/to/evidence
@@ -125,7 +125,7 @@ Tambahkan `--install-device` dan bila perlu `--device-serial <serial>`. Arti exi
 
 Test ini membuktikan entri manifest yang menembus keluar root project lewat symlink ditolak sebagai `ESCAPES-ROOT`. Hash manifest sengaja cocok dengan file di luar root, jadi penolakan hanya bisa datang dari validasi reparse point. Fixture dibuat di folder temp sistem dengan nama GUID unik dan hanya fixture itu yang dibersihkan.
 
-```
+```powershell
 powershell -ExecutionPolicy Bypass -File .\tests\Test-ManifestSymlink.ps1
 ```
 
@@ -172,7 +172,7 @@ Hitung ulang secara mandiri dan cocokkan dengan `06-apk-evidence.log` / `03-pubs
 
 **Windows (PowerShell):**
 
-```
+```powershell
 (Get-FileHash -LiteralPath .\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk -Algorithm SHA256).Hash.ToLowerInvariant()
 (Get-FileHash -LiteralPath .\apps\mobile\pubspec.lock -Algorithm SHA256).Hash.ToLowerInvariant()
 (Get-Item -LiteralPath .\apps\mobile\build\app\outputs\flutter-apk\app-debug.apk).Length
@@ -180,7 +180,7 @@ Hitung ulang secara mandiri dan cocokkan dengan `06-apk-evidence.log` / `03-pubs
 
 **Linux:**
 
-```
+```bash
 sha256sum apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
 sha256sum apps/mobile/pubspec.lock
 wc -c apps/mobile/build/app/outputs/flutter-apk/app-debug.apk apps/mobile/pubspec.lock
