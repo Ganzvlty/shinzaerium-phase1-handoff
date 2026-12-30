@@ -49,16 +49,17 @@ helper will record device-install/device-launch as NOT_RUN with
 conclusion NOT VERIFIED (device evidence missing). That is expected and
 honest, not a failure to hide.
 
-Device evidence is produced manually on the owner's Android phone
-(Oppo A12, Android 9 / API 28; project minSdk is API 24, so install is
-expected to be possible):
+Device evidence is produced manually on the owner's target device,
+a Tecno Pova 5 Pro. Its Android version must be confirmed from the
+device itself or by the owner, not assumed; the project minSdk is
+API 24.
 
 1. Owner receives the exact APK built by the helper run, identified by
    the size + SHA-256 in the evidence summary.
 2. Owner installs it manually (allow install from the source app if
    Android asks) and launches it.
 3. Owner returns: install result, launch result, a screenshot or photo
-   of the running app showing the SHINZÆRIUM placeholder, phone model
+   of the running app showing the SHINZÆRIUM placeholder, device model
    and Android version, and any error dialog text verbatim.
 
 ## Procedure
@@ -83,7 +84,7 @@ expected to be possible):
 - [ ] Generated `pubspec.lock` from the extracted project.
 - [ ] APK size + SHA-256 from evidence, matching the APK sent to the
       phone.
-- [ ] Phone install result and launch result, with screenshot/photo.
-- [ ] Phone model + Android version; any deviation or error verbatim.
+- [ ] Device install result and launch result, with screenshot/photo.
+- [ ] Device model + Android version; any deviation or error verbatim.
 - [ ] Statement that source package and project configuration were not
       changed.
