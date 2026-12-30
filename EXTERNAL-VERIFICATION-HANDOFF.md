@@ -73,7 +73,8 @@ Dari folder berisi `verify-phase1-windows.ps1`, mode paket resmi (disarankan, ka
 
 ```
 powershell -ExecutionPolicy Bypass -File .\verify-phase1-windows.ps1 `
-  -PackagePath C:\verify\shinzaerium-app-phase1-external-verification-2026-12-30.tar.gz `
+  -PackagePath `
+    C:\verify\shinzaerium-app-phase1-external-verification-2026-12-30.tar.gz `
   -ExtractDir C:\verify\extracted `
   -OutputDir C:\verify\evidence
 ```
